@@ -1,0 +1,334 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Libre Caslon Text:Bold';
+  font-style: normal;
+  font-weight: 700;
+  src: url('https://static.figma.com/font/LibreCaslonText_wght__1') format('woff2');
+}
+
+@font-face {
+  font-family: 'Hanken Grotesk:Bold';
+  font-style: normal;
+  font-weight: 700;
+  src: url('https://static.figma.com/font/HankenGrotesk_wght__1') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter:Regular';
+  font-style: normal;
+  font-weight: 400;
+  src: url('https://static.figma.com/font/Inter_1') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter:Semi_Bold';
+  font-style: normal;
+  font-weight: 600;
+  src: url('https://static.figma.com/font/Inter_1') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter:Medium';
+  font-style: normal;
+  font-weight: 500;
+  src: url('https://static.figma.com/font/Inter_1') format('woff2');
+}
+
+@font-face {
+  font-family: 'Sora:Bold';
+  font-style: normal;
+  font-weight: 700;
+  src: url('https://static.figma.com/font/Sora_wght__1') format('woff2');
+}
+
+@font-face {
+  font-family: 'Sora:Regular';
+  font-style: normal;
+  font-weight: 400;
+  src: url('https://static.figma.com/font/Sora_wght__1') format('woff2');
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+html {
+  background: #fff;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: #fff;
+}
+
+#root {
+  width: 100%;
+}
+
+@keyframes partner-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.partner-marquee {
+  animation: partner-marquee 35s linear infinite;
+}
+
+.partner-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Event planner CTA: the reference's warm yellow-to-orange gradient, with a
+   slow, subtle movement that keeps the text easy to read. */
+@keyframes event-planner-gradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.event-planner-cta {
+  background: linear-gradient(115deg, #ffe4a1 0%, #ffb37f 43%, #ff7c3d 70%, #ff9a0f 100%);
+  background-size: 220% 220%;
+  animation: event-planner-gradient 9s ease-in-out infinite;
+}
+
+/* Shared CTA hover treatment, matching the navigation's Call Us button. */
+.cta-nav-hover {
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background .22s ease, border-color .22s ease, color .22s ease, transform .22s ease;
+}
+
+.cta-nav-hover:hover,
+.cta-nav-hover:focus-visible {
+  background: #fff !important;
+  border-color: #f65a1e;
+  color: #20160d !important;
+  transform: translateY(-1px);
+}
+
+.cta-nav-hover:focus-visible {
+  outline: 2px solid #f65a1e;
+  outline-offset: 3px;
+}
+
+/* The hero CTA keeps the image visible on hover, as in the supplied reference. */
+.hero-plan-event-hover:hover,
+.hero-plan-event-hover:focus-visible {
+  background: transparent !important;
+  border-color: #f65a1e;
+}
+
+.hero-plan-event-hover:hover p,
+.hero-plan-event-hover:focus-visible p {
+  color: #fffdf9 !important;
+}
+
+@keyframes service-feature-reveal {
+  from { opacity: 0; transform: scale(1.06) translateX(18px); }
+  to { opacity: 1; transform: scale(1) translateX(0); }
+}
+
+@keyframes service-label-reveal {
+  from { opacity: 0; transform: translateY(-7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.service-feature-image {
+  animation: service-feature-reveal 700ms cubic-bezier(.22, .61, .36, 1) both;
+}
+
+.service-feature-label {
+  animation: service-label-reveal 420ms ease-out 120ms both;
+}
+
+.service-preview-card {
+  transition: transform 420ms ease, opacity 420ms ease;
+}
+
+.service-preview-card:hover {
+  opacity: .9;
+  transform: translateY(-5px);
+}
+
+.service-preview-image {
+  transition: transform 600ms ease;
+}
+
+.service-preview-card:hover .service-preview-image {
+  transform: scale(1.08);
+}
+
+/* Exceptional Services: expanding accordion carousel */
+.service-accordion-panel {
+  flex: 1 1 60px;
+  transition: flex 600ms cubic-bezier(.65, 0, .35, 1);
+}
+
+.service-accordion-panel-active {
+  flex: 6 1 400px;
+}
+
+.service-accordion-image {
+  transition: transform 800ms ease;
+}
+
+.service-accordion-panel-active .service-accordion-image {
+  transform: scale(1.03);
+}
+
+.service-accordion-panel::after {
+  background: linear-gradient(to top, rgba(0, 0, 0, .55) 0%, rgba(0, 0, 0, 0) 40%);
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.service-accordion-label {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 400ms ease 150ms, transform 400ms ease 150ms;
+  z-index: 1;
+}
+
+.service-accordion-panel-active .service-accordion-label {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 640px) {
+  .service-accordion-carousel {
+    height: clamp(180px, 58vw, 300px);
+  }
+
+  .service-accordion-panel-active {
+    flex-basis: 260px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-feature-image,
+  .service-feature-label {
+    animation: none;
+  }
+
+  .service-preview-card,
+  .service-preview-image,
+  .service-accordion-panel,
+  .service-accordion-image,
+  .service-accordion-label {
+    transition: none;
+  }
+
+  .event-planner-cta {
+    animation: none;
+  }
+}
+
+/* Functional enquiry form, matched to the supplied reference. */
+.reference-enquiry-form {
+  box-sizing: border-box;
+  gap: 10px;
+  padding: 34px 40px 118px;
+  background: #fff;
+}
+
+.reference-enquiry-form [data-name="Link - WhatsApp CTA"] {
+  box-sizing: border-box;
+  min-height: 82px;
+  padding: 22px !important;
+  border-radius: 8px;
+}
+
+.reference-enquiry-form [data-name="Link - WhatsApp CTA"] > div:last-child > div {
+  gap: 22px !important;
+}
+
+.reference-enquiry-form [data-name="Link - WhatsApp CTA"] p {
+  font-size: 18px !important;
+  line-height: 24px !important;
+}
+
+.reference-field,
+.reference-email-field {
+  width: 100%;
+}
+
+.reference-field input,
+.reference-email-field input,
+.reference-field textarea {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  border: 1px solid #565656;
+  border-radius: 7px;
+  background: #fff;
+  color: #20160d;
+  font: 400 16px/24px "Inter:Regular", Arial, sans-serif;
+  outline: none;
+}
+
+.reference-field input,
+.reference-email-field input {
+  height: 58px;
+  padding: 16px 20px;
+}
+
+.reference-field textarea {
+  height: 159px;
+  padding: 16px 20px;
+  resize: vertical;
+}
+
+.reference-field input::placeholder,
+.reference-email-field input::placeholder,
+.reference-field textarea::placeholder {
+  color: #a1a1aa;
+  opacity: 1;
+}
+
+.reference-field input:focus,
+.reference-email-field input:focus,
+.reference-field textarea:focus {
+  border-color: #f97316;
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, .14);
+}
+
+.reference-email-field {
+  margin-top: 0;
+}
+
+.reference-email-field > span {
+  display: none;
+}
+
+.reference-message-field {
+  margin-top: 0;
+}
+
+.reference-send-button {
+  width: 100%;
+  min-height: 62px;
+  margin-top: 6px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f97316, #f95316);
+  color: #fffdf9;
+  cursor: pointer;
+  font: 600 16px/22px "Inter:Semi_Bold", Arial, sans-serif;
+}
+
+.reference-send-button:focus-visible { outline: 3px solid rgba(249, 115, 22, .35); outline-offset: 3px; }
+
+@media (max-width: 700px) {
+  .reference-enquiry-form { gap: 10px; padding: 34px 40px 38px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .partner-marquee { animation: none; }
+}
